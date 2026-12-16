@@ -88,7 +88,7 @@ option{background:#1a1845;color:#f4effd}
 .ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--solid)}
 .ring b{position:relative;z-index:1;font:700 clamp(22px,6vw,30px) Comfortaa,sans-serif}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
-.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig{position:relative;height:clamp(250px,78vw,380px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-weight:800;font-size:15px}
 .bars .l{font-weight:800;margin:14px 0 4px;font-size:15px}
 .bars .b{display:grid;grid-template-columns:5.5em 1fr 3em;gap:8px;align-items:center;font-size:14px}
@@ -113,6 +113,8 @@ ul.ls li:first-child{border-top:0}ul.ls li::before{position:absolute;left:0;top:
 @keyframes cdraw{to{stroke-dashoffset:0}}
 @keyframes cstar{from{opacity:0;transform:scale(.3)}}
 .cons circle{transform-box:fill-box;transform-origin:center}
+@media(max-width:420px){.rings{gap:10px;font-size:13px}.ring{width:clamp(72px,22vw,96px);height:clamp(72px,22vw,96px)}.ring::after{inset:10px}.ring b{font-size:clamp(18px,5.4vw,24px)}.stages li[data-s="0"]{display:none}}
+@media(min-width:1024px){#intro{max-width:1080px}#intro .hero{grid-template-columns:1.2fr .8fr;gap:40px}#intro h1{font-size:clamp(44px,4.4vw,60px)}.names{gap:28px}}
 @media(max-width:500px){.zrow{grid-template-columns:1fr 1fr}.zm{grid-column:1/-1;order:3}}
 .sum{background:linear-gradient(135deg,rgba(255,95,136,.16),rgba(63,209,196,.1)),var(--card);margin-top:18px}.sum p{margin:.5em 0}
 .tips ol{margin:0;padding-left:1.2em}.tips li{margin:6px 0}

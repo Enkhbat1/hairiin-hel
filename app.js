@@ -235,13 +235,15 @@ $('copyRes').onclick=e=>copy(last,e.currentTarget);
 const sv=$('radar');
 function draw(){
   if(!S.ra)return;const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
-  const nar=W<420,cx=W/2,cy=H/2+4,R=Math.min(W/2-(nar?52:80),H/2-34),M=40;
+  const nar=W<420,cx=W/2,cy=H/2+4,R=Math.min(W/2-(nar?34:80),H/2-(nar?30:34)),M=40;
   const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+Math.cos(a)*R*v/M,cy+Math.sin(a)*R*v/M]};
   let h='';
   for(const g of [10,20,30,40])h+='<polygon points="'+L.map((_,i)=>pt(i,g).join(',')).join(' ')+'" fill="none" stroke="var(--line)" stroke-width="1"/>';
   L.forEach((l,i)=>{const [x,y]=pt(i,40);h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="var(--line)"/>';
-    const [lx,ly]=pt(i,40+(nar?9:8));const an=Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end';
-    h+='<text x="'+lx+'" y="'+(ly+(ly<cy-R*.5?-2:5))+'" text-anchor="'+an+'" font-size="'+(nar?12:14)+'" font-weight="800" fill="var(--ink)">'+esc(nar?l.sh:l.n)+'</text>'});
+    let lx,ly,an;
+    if(nar){lx=Math.max(30,Math.min(W-30,x));ly=y<cy?y-9:y+17;an='middle'}
+    else{[lx,ly]=pt(i,48);an=Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end';ly+=ly<cy-R*.5?-2:5}
+    h+='<text x="'+lx+'" y="'+ly+'" text-anchor="'+an+'" font-size="'+(nar?12:14)+'" font-weight="800" fill="var(--ink)">'+esc(nar?l.sh:l.n)+'</text>'});
   for(const [d,c] of [[S.ra,'var(--a)'],[S.rb,'var(--b)']]){
     const ps=d.map((v,i)=>pt(i,Math.max(v,1.5)));
     h+='<polygon points="'+ps.map(p=>p.join(',')).join(' ')+'" fill="'+c+'" fill-opacity=".22" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/>';
