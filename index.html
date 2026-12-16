@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хосын хайрын хэл: хайрын хэл, орд, жилийн зохицлын тест</title>
+<meta name="description" content="Хоёулаа 20 богино асуултад хариулаад хайрын хэл, орд, Монгол жилийн зохицол, нийцэх ба зөрөх тал, дүгнэлт, зөвлөгөөгөө аваарай.">
+<meta name="theme-color" content="#0b0a24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Та хоёр ямар хэлээр хайраа ярьдаг вэ?">
+<meta property="og:description" content="Хосын хайрын хэлний тест: хайрын хэл, орд, жилийн зохицол нэг дор.">
+<meta property="og:locale" content="mn_MN">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, warm, playful but calm
+   IDEA: two hearts under a night sky; they drift closer as the quiz goes on and merge at the results
+   PICTURE: fixed WebGL sky (scene.js) behind frosted-glass cards; CSS night sky + SVG hearts when WebGL is unavailable
+   COLOUR and TYPE: navy/indigo-to-plum night, raspberry + teal hearts, peach accent; Comfortaa titles, Nunito body
+   LAYOUT: one calm centered column, results widen to two columns */
+:root{color-scheme:dark;--bg:#0b0a24;--card:rgba(20,18,56,.64);--card-op:rgba(22,20,62,.94);--solid:#16143f;--ink:#f4effd;--mut:#bdb7dc;--line:rgba(196,186,255,.24);--a:#ff5f88;--b:#3fd1c4;--pe:#ffab8c;--soft:rgba(255,255,255,.09);--on:#0b0a24;--glow:rgba(130,110,255,.16);--btn-a:linear-gradient(135deg,#c8305a,#a92553)}
+*{box-sizing:border-box;min-width:0}
+html{background:#0b0a24 linear-gradient(180deg,#060a22 0%,#0e1040 34%,#1f1450 66%,#3a1654 100%) fixed;min-height:100%;scroll-padding-top:12px}
+body{margin:0;background:transparent;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+/* fallback night sky (CSS stars) shown until the 3D scene renders its first frame */
+html:not(.has3d) body::before,html:not(.has3d) body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+html:not(.has3d) body::before{background-image:radial-gradient(1.3px 1.3px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 82px 122px,#cfd8ff,transparent),radial-gradient(1.6px 1.6px at 142px 62px,#fff,transparent),radial-gradient(1px 1px at 204px 172px,#ffe9c9,transparent),radial-gradient(1.2px 1.2px at 262px 92px,#fff,transparent),radial-gradient(1px 1px at 60px 212px,#fff,transparent);background-size:290px 240px;animation:tw 5s ease-in-out infinite alternate}
+html:not(.has3d) body::after{background-image:radial-gradient(1px 1px at 40px 70px,#fff,transparent),radial-gradient(1.4px 1.4px at 130px 190px,#ffd9e6,transparent),radial-gradient(1px 1px at 220px 20px,#d9f5ff,transparent),radial-gradient(1.1px 1.1px at 310px 140px,#fff,transparent);background-size:360px 280px;animation:tw 7s ease-in-out -2s infinite alternate}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+h1,h2,h3{font-family:Comfortaa,Nunito,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+.wide{max-width:1080px}
+/* frosted glass */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 10px 40px rgba(6,4,32,.5),0 0 28px var(--glow),inset 0 1px 0 rgba(255,255,255,.07)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.opt,.chips,.chips a,.stages li{background:var(--card-op)}}
+.btn{font:800 17px Nunito,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--btn-a);color:#fff;cursor:pointer;box-shadow:0 4px 18px rgba(200,48,90,.35)}
+.btn.teal{background:linear-gradient(135deg,#34c0b4,#3fd1c4);color:#04211f;box-shadow:0 4px 18px rgba(63,209,196,.3)}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid var(--pe);outline-offset:2px}
+input{font:16px Nunito,sans-serif;width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink)}
+input::placeholder{color:#a39dca;opacity:1}
+label{font-weight:800;display:block;margin:0 0 6px}
+.mut{color:var(--mut)}.small{font-size:14px}
+[hidden]{display:none!important}
+.top-bar{max-width:1080px;width:100%;margin:0 auto;padding:16px max(4vw,16px) 0;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px Comfortaa,sans-serif;color:var(--ink);text-decoration:none}
+.brand img{width:30px;height:30px}
+footer{border-top:1px solid var(--line);margin-top:24px}
+footer .wrap{padding-top:18px;padding-bottom:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.hero-art{position:relative;min-height:280px;width:100%}
+.hero-fallback{position:absolute;inset:0;width:100%;height:100%;max-height:300px;margin:auto}
+html.has3d .hero-fallback{display:none}
+.hband{display:none;height:clamp(96px,15vh,140px);margin:0 0 6px;pointer-events:none}
+html.has3d .hband,html.try3d .hband{display:block}
+#res .hband{height:clamp(150px,26vh,230px)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pills span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle;box-shadow:0 0 8px currentColor}
+details{margin-top:18px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.sex{display:flex;gap:8px;margin-top:8px}.sex label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-weight:600;background:rgba(255,255,255,.05)}.sex input{position:absolute;opacity:0;width:1px;height:1px}.sex label:has(input:checked){border-color:var(--a);background:var(--soft);font-weight:800}.sex label:has(input:focus-visible){outline:3px solid var(--pe)}
+.bd{margin-top:12px;font-weight:600}
+.yr{margin-top:8px;font-weight:600;font-size:15px;color:var(--mut)}.yr label{font-weight:600;margin:0 0 4px}
+select{font:16px Nunito,sans-serif;width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink)}select:focus-visible{outline:3px solid var(--pe);outline-offset:2px}
+option{background:#1a1845;color:#f4effd}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.row input{flex:1 1 220px}
+.err{color:#ff8fae;font-weight:600;font-size:14px;min-height:1.2em;margin:6px 0 0}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero-art{order:-1;min-height:0;height:112px}.hero-fallback{max-height:112px}.names{grid-template-columns:1fr}}
+
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-weight:800}
+.prog{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:22px}
+.prog i{display:block;height:100%;width:0;border-radius:99px;transition:width .3s;box-shadow:0 0 12px currentColor}
+.opts{display:grid;gap:14px;margin:18px 0}
+.opt{font:600 18px/1.4 Nunito,sans-serif;text-align:left;color:var(--ink);background:rgba(28,24,72,.55);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;min-height:76px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s,background-color .18s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(6,4,32,.4),inset 0 1px 0 rgba(255,255,255,.06)}
+.or{text-align:center;color:var(--mut);font-weight:800;font-size:14px}
+
+.score{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.rings{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;text-align:center;font-weight:800;font-size:15px}.rings span{display:block;margin-top:6px}
+.ring{width:clamp(88px,24vw,118px);height:clamp(88px,24vw,118px);border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--rc,var(--a)) calc(var(--p)*1%),rgba(255,255,255,.14) 0);position:relative;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--rc,var(--a)) 45%,transparent))}
+.ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--solid)}
+.ring b{position:relative;z-index:1;font:700 clamp(22px,6vw,30px) Comfortaa,sans-serif}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-weight:800;font-size:15px}
+.bars .l{font-weight:800;margin:14px 0 4px;font-size:15px}
+.bars .b{display:grid;grid-template-columns:5.5em 1fr 3em;gap:8px;align-items:center;font-size:14px}
+.bars .t{height:12px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}.bars .t i{display:block;height:100%;border-radius:99px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.top{border-left:6px solid var(--c);}
+.top .k{font:700 22px Comfortaa,sans-serif;color:var(--c);margin:.2em 0}
+ul.ls{padding:0;margin:0;list-style:none}ul.ls li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative}
+ul.ls li:first-child{border-top:0}ul.ls li::before{position:absolute;left:0;top:9px;font-weight:800}
+.ok li::before{content:"✓";color:var(--b)}.no li::before{content:"!";color:var(--a);left:6px}
+.zrow{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;text-align:center;margin:8px 0 14px}
+.zs .n{font:700 22px Comfortaa,sans-serif;margin:6px 0 2px}.zs .gl{color:var(--c);font-size:.95em;margin-right:4px}.zm b{display:block;font:700 34px Comfortaa,sans-serif}
+/* zodiac constellations */
+.cons{display:block;width:min(100%,170px);height:auto;margin:0 auto;overflow:visible;filter:drop-shadow(0 0 5px var(--c))}
+.cons path{fill:none;stroke:var(--c);stroke-width:1.4;stroke-linecap:round;stroke-opacity:.85}
+.cons .st{fill:var(--c)}.cons .hl{fill:var(--c);opacity:.22}.cons .co{fill:#fff;opacity:.9}
+.rv:not(.in) .cons path{stroke-dasharray:1;stroke-dashoffset:1}
+.rv.in .cons path{stroke-dasharray:1;stroke-dashoffset:1;animation:cdraw 1.1s ease-out forwards}
+.rv:not(.in) .cons circle{opacity:0}
+.rv.in .cons circle{animation:cstar .6s ease-out backwards}
+@keyframes cdraw{to{stroke-dashoffset:0}}
+@keyframes cstar{from{opacity:0;transform:scale(.3)}}
+.cons circle{transform-box:fill-box;transform-origin:center}
+@media(max-width:500px){.zrow{grid-template-columns:1fr 1fr}.zm{grid-column:1/-1;order:3}}
+.sum{background:linear-gradient(135deg,rgba(255,95,136,.16),rgba(63,209,196,.1)),var(--card);margin-top:18px}.sum p{margin:.5em 0}
+.tips ol{margin:0;padding-left:1.2em}.tips li{margin:6px 0}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:700px){.grid2,.tops{grid-template-columns:1fr}.score{grid-template-columns:1fr;justify-items:center;text-align:center}}
+
+/* polish */
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.btn{transition:transform .12s,filter .15s,background-color .15s,border-color .15s,box-shadow .15s;display:inline-flex;align-items:center;justify-content:center}
+.btn:active{transform:scale(.98)}
+input,select{transition:border-color .15s,background-color .15s}
+@media(hover:hover){.btn:hover{filter:brightness(1.1)}.btn.ghost:hover{filter:none;border-color:var(--mut);background:var(--soft)}input:hover,select:hover{border-color:var(--mut)}.sex label:hover{border-color:var(--mut)}summary:hover{color:var(--a)}}
+.sex label{min-height:48px}
+@media(hover:hover){.opt:hover{transform:translateY(-3px);border-color:var(--cur,var(--a));background:rgba(40,34,96,.6);box-shadow:0 10px 30px color-mix(in srgb,var(--cur,var(--a)) 32%,transparent),0 0 0 1px color-mix(in srgb,var(--cur,var(--a)) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.08)}}
+/* stage strip */
+.stages{width:100%;max-width:1080px;margin:0 auto;padding:10px max(4vw,16px) 0}
+.stages ol{display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:13px;font-weight:700}
+.stages li{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 10px;border-radius:999px;border:1.5px solid var(--line);color:var(--mut);flex:0 1 auto;background:rgba(20,18,56,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.stages li:first-child,.stages li:last-child{flex:none}
+.stages li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--c,var(--mut))}
+.stages li.done{color:var(--ink);opacity:.8}
+.stages li.cur{background:var(--c);border-color:var(--c);color:var(--on);box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent)}
+.stages li.cur::before{background:var(--on)}
+.stages li[data-s="3"].cur{color:#2b1419}.stages li[data-s="3"].cur::before{background:#2b1419}
+/* intro extras */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;margin:14px 0 0;padding:0}
+.steps li{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.3;font-weight:600}
+.steps b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:var(--on);font:700 13px Comfortaa,sans-serif}
+.resume{margin-bottom:16px;border-color:var(--pe)}.resume p{margin:0 0 4px}
+@media(max-width:600px){
+  .wrap{padding-top:10px;padding-bottom:20px}
+  .top-bar{padding-top:10px}
+  .hband{height:100px}
+  h1{font-size:27px;margin-bottom:.3em}
+  .hero{gap:8px}
+  .hero p.mut{font-size:15px;line-height:1.4;margin:0}
+  .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}.pills::-webkit-scrollbar{display:none}
+  .pills span{white-space:nowrap;flex:none;font-size:13px}
+  .steps{gap:6px;margin-top:10px}.steps li{font-size:12px}.steps b{width:22px;height:22px;font-size:12px}
+  #startForm{margin-top:14px!important}
+  .names{margin:12px 0}
+  #handBtn{width:100%}
+  .acts .btn{flex:1 1 100%}
+}
+/* quiz */
+.opt{display:flex;align-items:center;gap:12px}
+.opt.sel{border-color:var(--cur);background:color-mix(in srgb,var(--cur) 22%,rgba(28,24,72,.7));box-shadow:0 0 26px color-mix(in srgb,var(--cur) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.08)}
+.opt.sel::after{content:"\2713";margin-left:auto;color:var(--cur);font-weight:800}
+.opts.in{animation:qin .22s ease-out}
+@keyframes qin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine) and (min-width:601px){
+  .opt::before{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font:800 14px Nunito,sans-serif;color:var(--mut)}
+  #o0::before{content:"1"}#o1::before{content:"2"}
+}
+/* results nav + reveal */
+.chips{position:sticky;top:0;z-index:5;background:rgba(11,10,36,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);margin:0 calc(-1*max(4vw,16px)) 12px;padding:8px max(4vw,16px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px;background:rgba(28,24,72,.6);transition:border-color .15s,background-color .15s}
+.chips a:active{transform:scale(.98)}
+@media(hover:hover){.chips a:hover{border-color:var(--a);background:var(--soft)}}
+.chips a:focus-visible{outline:3px solid var(--pe);outline-offset:2px}
+#res [id]{scroll-margin-top:76px}
+.bars .t i{transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .5s ease-out,box-shadow .25s}
+.rv.in{opacity:1;transform:none}
+@media(hover:hover){#res .card{transition:transform .25s,box-shadow .25s}#res .card:hover{transform:translateY(-2px);box-shadow:0 14px 44px rgba(6,4,32,.55),0 0 34px rgba(160,130,255,.28),inset 0 1px 0 rgba(255,255,255,.08)}#res .card.rv{transition:opacity .5s ease-out,transform .5s ease-out,box-shadow .25s}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="top-bar">
+  <a class="brand" href="./"><img src="favicon.svg" alt="">Хосын хайрын хэл</a>
+</header>
+
+<nav id="stages" class="stages" aria-label="Явц" hidden><ol><li data-s="0">Бүртгэл</li><li data-s="1"></li><li data-s="2"></li><li data-s="3">Үр дүн</li></ol></nav>
+
+<main>
+<section id="intro" class="wrap">
+  <div id="resume" class="resume card" role="status" hidden><p><b>Дуусаагүй тест байна. Үргэлжлүүлэх уу?</b></p><div class="row"><button class="btn" type="button" id="resumeYes">Үргэлжлүүлэх</button><button class="btn ghost" type="button" id="resumeNo">Шинээр эхлэх</button></div></div>
+  <div class="hero">
+    <div>
+      <h1>Та хоёр ямар хэлээр хайраа ярьдаг вэ?</h1>
+      <p class="mut">Хоёулаа 20 богино асуултад тус тусдаа хариулна. Төрсөн өдрөөр тань орд, Монгол жил тодорхойлогдоно. Эцэст нь хайрын хэл, орд, жилийн зохицол, нийцэх ба зөрөх тал, дүгнэлт, зөвлөгөөг харуулна.</p>
+      <div class="pills"><span>Үгээр илэрхийлэх</span><span>Хамтдаа өнгөрүүлэх цаг</span><span>Туслах үйлдэл</span><span>Бэлэг</span><span>Биеийн хүрэлцээ</span></div>
+      <ol class="steps" aria-label="Хэрхэн ажилладаг вэ"><li><b>1</b><span>Нэр, төрсөн өдрөө оруул</span></li><li><b>2</b><span>Тус бүр 20 асуулт, ~3 минут</span></li><li><b>3</b><span>Зохицлоо хар</span></li></ol>
+    </div>
+    <div class="hero-art" id="heroArt" aria-hidden="true">
+      <svg class="hero-fallback" viewBox="0 0 200 150" aria-hidden="true">
+      <defs><path id="hrt" d="M50 88C20 66 4 48 4 30 4 16 15 6 28 6c10 0 18 6 22 14 4-8 12-14 22-14 13 0 24 10 24 24 0 18-16 36-46 58z"/></defs>
+      <ellipse cx="100" cy="140" rx="70" ry="6" fill="var(--line)"/>
+      <use href="#hrt" transform="translate(18 22) scale(1.15)" fill="var(--a)" opacity=".92"/>
+      <use href="#hrt" transform="translate(70 30) scale(1.05)" fill="var(--b)" opacity=".85"/>
+      <circle cx="52" cy="44" r="7" fill="#fff" opacity=".35"/><circle cx="102" cy="52" r="6" fill="#fff" opacity=".3"/>
+    </svg>
+    </div>
+  </div>
+  <form id="startForm" class="card" style="margin-top:24px">
+    <div class="names">
+      <div><label for="nA"><span class="dot" style="background:var(--a)"></span>Таны нэр</label><input id="nA" maxlength="20" placeholder="Жишээ нь: Номин" autocomplete="off"><div class="sex" role="radiogroup" aria-label="Хүйс"><label><input type="radio" name="gA" value="m">Эрэгтэй</label><label><input type="radio" name="gA" value="f">Эмэгтэй</label></div><label for="bA" class="bd">Төрсөн өдөр</label><input type="date" id="bA" min="1940-01-01" max="2015-12-31"><div class="yr" id="yA"></div></div>
+      <div><label for="nB"><span class="dot" style="background:var(--b)"></span>Хайртай хүний тань нэр</label><input id="nB" maxlength="20" placeholder="Жишээ нь: Тэмүүлэн" autocomplete="off"><div class="sex" role="radiogroup" aria-label="Хүйс"><label><input type="radio" name="gB" value="m">Эрэгтэй</label><label><input type="radio" name="gB" value="f">Эмэгтэй</label></div><label for="bB" class="bd">Төрсөн өдөр</label><input type="date" id="bB" min="1940-01-01" max="2015-12-31"><div class="yr" id="yB"></div></div>
+    </div>
+    <button class="btn" type="submit">Тестийг эхлэх</button>
+    <p class="err" id="err1"></p>
+    <details>
+      <summary>Хайртай хүн тань өөр утсаар бөглөөд код явуулсан уу?</summary>
+      <p class="mut small">Хайртай хүнийхээ явуулсан кодыг энд буулгаад, дээрх «Хайртай хүний тань нэр» талбарт өөрийн нэрээ бичиж, хүйс, төрсөн өдрөө оруулна уу.</p>
+      <div class="row"><input id="codeIn" placeholder="LOVE-..." autocomplete="off"><button class="btn ghost" type="button" id="codeBtn">Кодоор үргэлжлүүлэх</button></div>
+      <p class="err" id="err2"></p>
+    </details>
+  </form>
+  <p class="mut small" style="margin-top:16px">Гэри Чапманы «5 хайрын хэл» санаан дээр үндэслэсэн хөгжилтэй тест. Сэтгэл зүйн оношилгоо биш.</p>
+</section>
+
+<section id="quiz" class="wrap" hidden>
+  <div class="hband" aria-hidden="true"></div>
+  <div class="qtop"><span id="who"></span><span class="mut" id="cnt"></span></div>
+  <div class="prog"><i id="bar"></i></div>
+  <h2>Аль нь танд илүү их хайрыг мэдрүүлдэг вэ?</h2>
+  <p class="mut small">Хоёулаа таалагдаж байвал аль нэг нь илүү ойр байгааг нь сонго.</p>
+  <div class="opts"><button class="opt" id="o0"></button><div class="or">эсвэл</div><button class="opt" id="o1"></button></div>
+  <button class="btn ghost" id="back" type="button">← Буцах</button>
+</section>
+
+<section id="hand" class="wrap" hidden>
+  <div class="hband" aria-hidden="true"></div>
+  <div class="card" style="text-align:center">
+    <h2 id="handT"></h2>
+    <p class="mut" id="handP"></p>
+    <button class="btn teal" id="handBtn"></button>
+    <details style="text-align:left">
+      <summary>Өөр утсаар бөглүүлэх үү?</summary>
+      <p class="mut small">Энэ кодыг хайртай хүндээ явуул. Тэр энэ хуудсыг нээгээд «Код явуулсан уу?» хэсэгт буулгана.</p>
+      <div class="row"><input id="codeOut" readonly><button class="btn ghost" type="button" id="copyCode">Хуулах</button></div>
+    </details>
+  </div>
+</section>
+
+<section id="res" class="wrap wide" hidden>
+  <div class="hband" aria-hidden="true"></div>
+  <nav class="chips" aria-label="Хэсэг рүү очих"><a href="#res-score">Зохицол</a><a href="#tops">Хайрын хэл</a><a href="#sec-fit">Нийцэх/Зөрөх</a><a href="#sec-sum">Дүгнэлт</a><a href="#tips">Зөвлөгөө</a><a href="#sec-zod">Орд</a><a href="#sec-year">Жил</a></nav>
+  <div class="card score" id="res-score">
+    <div class="rings"><div><div class="ring" id="ring"><b id="pct"></b></div><span>Хайрын хэл</span></div><div><div class="ring" id="ring2" style="--rc:var(--b)"><b id="pct2"></b></div><span>Орд</span></div><div><div class="ring" id="ring3" style="--rc:var(--pe)"><b id="pct3"></b></div><span>Жил</span></div></div>
+    <div><p class="mut" style="margin:0">Та хоёрын зохицол</p><h1 id="lvl" style="font-size:clamp(28px,4.5vw,42px)"></h1><p id="lvlP" class="mut" style="margin:0"></p></div>
+  </div>
+  <div class="tops" id="tops"></div>
+  <div class="grid2">
+    <div class="card"><h3>Хайрын хэлний зураглал</h3><div class="legend" id="leg"></div><div class="fig"><svg id="radar" role="img" aria-label="Хоёр хүний хайрын хэлний радар график"></svg></div></div>
+    <div class="card bars"><h3>Хэл тус бүрээр</h3><div id="bars"></div></div>
+  </div>
+  <div class="grid2" id="sec-fit">
+    <div class="card"><h3>Нийцэх тал</h3><ul class="ls ok" id="ok"></ul></div>
+    <div class="card"><h3>Зөрөх тал</h3><ul class="ls no" id="no"></ul></div>
+  </div>
+  <div class="card sum" id="sec-sum"><h2>Нэгдсэн дүгнэлт</h2><div id="sumT"></div></div>
+  <div class="grid2 tips" id="tips"></div>
+  <div class="card" id="sec-zod" style="margin-top:18px"><h3>Ордны зохицол</h3><div class="zrow" id="zrow"></div><ul class="ls ok" id="zt"></ul></div>
+  <div class="card" id="sec-year" style="margin-top:18px"><h3>Жилийн зохицол</h3><div class="zrow" id="yrow"></div><ul class="ls ok" id="yt"></ul><p class="mut small" style="margin:10px 0 0">Орд, жилийн зохицол нь уламжлалт зурхайн тайлбар, зугаа цэнгэлийн зорилготой.</p></div>
+  <div class="acts"><button class="btn" id="copyRes">Үр дүнг хуулах</button><button class="btn ghost" id="again">Дахин эхлэх</button></div>
+  <p class="mut small" style="margin-top:16px">Энэ тест нь хайрын харилцааны чанарыг шийдэхгүй. Хоёулаа ярилцах эхлэл болгон ашиглаарай.</p>
+</section>
+</main>
+
+<footer id="foot">
+  <div class="wrap wide small mut"><span>© <span id="yr"></span> Хосын хайрын хэл</span><span>Хариултууд тань зөвхөн таны утсанд үлдэнэ, хаана ч хадгалагдахгүй.</span></div>
+</footer>
+
+<script src="app.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
